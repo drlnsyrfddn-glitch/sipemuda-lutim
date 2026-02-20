@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Monitoring | SIPEMUDA LUTIM</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Export PDF -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <!-- QR Code generator -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+
+<body class="bg-slate-100 text-slate-800">
+
+<!-- HEADER (Modern - untuk layar) -->
+<header class="bg-white border-b shadow-sm">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <img src="assets/logo.png" class="h-10" alt="Logo" />
+      <div>
+        <h1 class="text-xl font-extrabold tracking-tight">
+          Dashboard Monitoring SIPEMUDA LUTIM
+        </h1>
+        <p class="text-xs text-slate-500 mt-1">
+          Disparpora Kabupaten Luwu Timur • <span id="lastUpdate"></span>
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="exportPdfBtn"
+        class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+        Export PDF Rekap
+      </button>
+
+      <a href="organisasi.html"
+        class="rounded-xl border bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
+        Lihat Publik
+      </a>
+
+      <span id="adminName"
+        class="hidden sm:inline-flex text-xs bg-slate-100 px-3 py-1 rounded-full font-semibold"></span>
+
+      <button id="logoutBtn"
+        class="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700">
+        Logout
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- AREA YANG DIEKSPOR PDF -->
+<main id="pdfArea" class="max-w-7xl mx-auto px-6 py-8 space-y-10">
+
+  <!-- KOP MODERN (HANYA LAYAR, DISHIDE SAAT EXPORT PDF) -->
+  <section id="kopModern" class="bg-white rounded-3xl border shadow-sm overflow-hidden">
+    <div class="px-6 py-6 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <img src="assets/logo.png" class="h-14 w-14 object-contain" alt="Logo" />
+        <div>
+          <p class="text-xs font-semibold text-slate-500">SIPEMUDA LUTIM</p>
+          <h2 class="text-lg font-extrabold text-slate-900">
+            Monitoring Organisasi Kepemudaan Terverifikasi
+          </h2>
+          <p class="text-xs text-slate-600 mt-1">
+            Internal Monitoring • Data bersumber dari Registrations (VERIFIED)
+          </p>
+        </div>
+      </div>
+
+      <div class="text-right">
+        <p class="text-xs text-slate-500 font-semibold">Terakhir diperbarui</p>
+        <p class="text-sm font-extrabold text-slate-900" id="screenLastUpdate">—</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOP KLASIK PEMERINTAH (HANYA UNTUK PDF) -->
+  <section id="kopPdfClassic" class="hidden bg-white border shadow-sm">
+    <div class="px-6 py-4">
+      <div class="flex items-center gap-4">
+        <!-- logo kiri -->
+        <img src="assets/logo.png" class="h-16 w-16 object-contain" alt="Logo Kabupaten" />
+
+        <!-- teks tengah -->
+        <div class="flex-1 text-center leading-tight">
+          <p class="text-sm font-bold tracking-wide">PEMERINTAH KABUPATEN LUWU TIMUR</p>
+          <p class="text-xl font-extrabold">DINAS PARIWISATA KEPEMUDAAN DAN OLAHRAGA</p>
+
+          <p class="text-xs mt-1">
+            Jl. Soekrno-Hatta, Kec. Malili Kab. Luwu Timur, Sulawesi Selatan Kode Pos 92981
+          </p>
+          <p class="text-xs mt-1">
+            Telp. (0474) 321440, Faks (0474) 321440
+          </p>
+          <p class="text-xs mt-1">
+            Email : <span class="underline">disparmudora@luwutimurkab.go.id</span> Website :
+            <span class="underline">ayokeluwutimur.id</span>
+          </p>
+        </div>
+
+        <!-- meta dokumen kecil kanan -->
+        <div class="w-64 text-left">
+          <div class="border rounded-lg p-3 bg-slate-50">
+            <p class="text-[11px] font-semibold text-slate-600">Nomor Dokumen</p>
+            <p id="pdfDocNo" class="text-sm font-extrabold text-slate-900 mt-1 break-words">—</p>
+
+            <div class="mt-3">
+              <p class="text-[11px] font-semibold text-slate-600">Tanggal Cetak</p>
+              <p id="pdfPrintDate" class="text-sm font-extrabold text-slate-900 mt-1">—</p>
+            </div>
+
+            <div class="mt-3">
+              <p class="text-[11px] font-semibold text-slate-600">Dicetak oleh</p>
+              <p id="pdfPrintedBy" class="text-sm font-extrabold text-slate-900 mt-1">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- garis tebal -->
+      <div class="mt-3 h-[3px] bg-black"></div>
+
+      <div class="mt-3 flex items-center justify-between text-xs text-slate-700">
+        <p><span class="font-semibold">Perihal:</span> Rekap Monitoring Organisasi Kepemudaan Terverifikasi</p>
+        <p><span class="font-semibold">Sumber:</span> Data Registrations (Status: VERIFIED)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI CARDS -->
+  <section class="grid md:grid-cols-5 gap-6">
+    <div class="bg-white rounded-3xl border p-6 shadow-sm">
+      <p class="text-xs text-slate-500 font-semibold">TOTAL ORGANISASI</p>
+      <h2 id="statTotal" class="text-3xl font-extrabold mt-2">0</h2>
+    </div>
+
+    <div class="bg-white rounded-3xl border p-6 shadow-sm">
+      <p class="text-xs text-slate-500 font-semibold">PENDING</p>
+      <h2 id="statPending" class="text-3xl font-extrabold mt-2 text-amber-600">0</h2>
+    </div>
+
+    <div class="bg-white rounded-3xl border p-6 shadow-sm">
+      <p class="text-xs text-slate-500 font-semibold">VERIFIED</p>
+      <h2 id="statVerified" class="text-3xl font-extrabold mt-2 text-emerald-600">0</h2>
+    </div>
+
+    <div class="bg-white rounded-3xl border p-6 shadow-sm">
+      <p class="text-xs text-slate-500 font-semibold">REJECTED</p>
+      <h2 id="statRejected" class="text-3xl font-extrabold mt-2 text-rose-600">0</h2>
+    </div>
+
+    <div class="bg-white rounded-3xl border p-6 shadow-sm">
+      <p class="text-xs text-slate-500 font-semibold">OPERATOR AKTIF</p>
+      <h2 id="statOperator" class="text-3xl font-extrabold mt-2 text-indigo-600">0</h2>
+    </div>
+  </section>
+
+  <!-- GRAFIK + RANKING -->
+  <section class="grid md:grid-cols-3 gap-6">
+    <div class="md:col-span-2 bg-white rounded-3xl border p-6 shadow-sm">
+      <div class="flex items-center justify-between gap-4">
+        <h3 class="font-extrabold">Distribusi Organisasi per Kecamatan</h3>
+        <span class="text-xs text-slate-500">11 kecamatan (0 tetap tampil)</span>
+      </div>
+
+      <div class="mt-4">
+        <canvas id="kecamatanChart" height="130"></canvas>
+      </div>
+
+      <!-- INSIGHT MONITORING -->
+      <div class="mt-5 rounded-2xl border bg-slate-50 p-4">
+        <div class="flex items-center justify-between gap-3">
+          <p class="text-sm font-extrabold text-slate-900">Insight Monitoring</p>
+          <p class="text-xs text-slate-500">Otomatis dari data verified</p>
+        </div>
+        <div id="insightBox" class="mt-3 grid md:grid-cols-2 gap-3 text-sm text-slate-700">
+          <div class="rounded-xl bg-white border p-3">Memuat insight...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl border p-6 shadow-sm">
+      <h3 class="font-extrabold mb-4">Ranking Kecamatan</h3>
+      <div id="rankingList" class="space-y-3 text-sm"></div>
+    </div>
+  </section>
+
+  <!-- MONITORING VERIFIED (DIHILANGKAN SAAT PDF) -->
+  <section data-no-pdf="1" class="bg-white rounded-3xl border shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h3 class="font-extrabold text-lg">Monitoring Organisasi Terverifikasi</h3>
+        <p class="text-xs text-slate-500">Detail & dokumen ditampilkan melalui modal profesional.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <input id="searchInput"
+          placeholder="Cari nama/ketua/no SK..."
+          class="rounded-xl border px-4 py-2 text-sm" />
+
+        <select id="filterKecamatan"
+          class="rounded-xl border px-4 py-2 text-sm">
+          <option value="">Semua Kecamatan</option>
+        </select>
+
+        <button id="refreshVerifiedBtn"
+          class="rounded-xl border bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50">
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 border-b">
+          <tr>
+            <th class="px-5 py-3 text-left font-semibold">Organisasi</th>
+            <th class="px-5 py-3 text-left font-semibold">Jenis</th>
+            <th class="px-5 py-3 text-left font-semibold">Kecamatan</th>
+            <th class="px-5 py-3 text-left font-semibold">Ketua</th>
+            <th class="px-5 py-3 text-left font-semibold">Verifikator</th>
+            <th class="px-5 py-3 text-left font-semibold">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="verifiedTbody">
+          <tr><td colspan="6" class="px-5 py-7 text-slate-500">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MANAJEMEN USER (DIHILANGKAN SAAT PDF) -->
+  <section data-no-pdf="1" class="bg-white rounded-3xl border shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b flex items-center justify-between">
+      <div>
+        <h3 class="font-extrabold text-lg">Manajemen User</h3>
+        <p class="text-xs text-slate-500">Tambah/Edit user memakai modal “wow”.</p>
+      </div>
+
+      <button id="openAddUserBtn"
+        class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+        + Tambah User
+      </button>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 border-b">
+          <tr>
+            <th class="px-5 py-3 text-left font-semibold">Username</th>
+            <th class="px-5 py-3 text-left font-semibold">Nama Lengkap</th>
+            <th class="px-5 py-3 text-left font-semibold">Role</th>
+            <th class="px-5 py-3 text-left font-semibold">Status</th>
+            <th class="px-5 py-3 text-left font-semibold">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="userTbody">
+          <tr><td colspan="5" class="px-5 py-7 text-slate-500">Memuat user...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SIGNATURE AREA + QR (HANYA UNTUK PDF) -->
+  <section id="pdfSignatureArea" class="hidden bg-white border shadow-sm">
+    <div class="px-6 py-6">
+      <div class="flex justify-between items-end gap-6">
+        <div class="text-xs text-slate-600">
+          <p class="font-semibold text-slate-800">Catatan:</p>
+          <p>Dokumen ini adalah rekap internal monitoring SIPEMUDA LUTIM.</p>
+          <p>Validasi keabsahan dapat dilakukan melalui QR Code di sisi kanan.</p>
+        </div>
+
+        <div class="text-right">
+          <p class="text-sm font-semibold text-slate-800">
+            Luwu Timur, <span id="pdfSignatureDate">—</span>
+          </p>
+          <p class="text-sm mt-6 font-semibold text-slate-800">Admin Disparpora Luwu Timur</p>
+          <p class="text-xs text-slate-500 mt-1">(Tanda tangan digital)</p>
+
+          <div class="mt-4 inline-block">
+            <div id="pdfQrContainer" class="bg-white border rounded-xl p-2"></div>
+            <p class="mt-2 text-xs text-slate-600 text-center">Scan untuk validasi</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 h-[1px] bg-slate-200"></div>
+      <p class="mt-3 text-[11px] text-slate-500">
+        *QR ini ditampilkan hanya pada hasil export PDF dan berfungsi sebagai penanda dokumen digital.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== MODAL WOW: ORGANISASI ===== -->
+<div id="orgModal" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+
+  <div class="relative mx-auto flex min-h-full max-w-5xl items-center justify-center p-4">
+    <div class="w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b bg-slate-50 px-6 py-5">
+        <div class="min-w-0">
+          <p class="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-xs font-extrabold text-indigo-800">
+            DETAIL ORGANISASI
+          </p>
+          <h3 id="orgModalTitle" class="mt-2 text-lg font-extrabold text-slate-900 truncate">Memuat...</h3>
+          <p id="orgModalSub" class="mt-1 text-sm text-slate-600">—</p>
+        </div>
+
+        <button id="orgModalClose"
+          class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+          Tutup
+        </button>
+      </div>
+
+      <div class="px-6 py-6 grid gap-6 lg:grid-cols-2">
+        <div class="space-y-3" id="orgModalInfo">
+          <div class="rounded-2xl border bg-white p-4 text-slate-600 text-sm">Memuat data...</div>
+        </div>
+
+        <div class="rounded-2xl border bg-white overflow-hidden">
+          <div class="flex items-center justify-between border-b bg-slate-50 px-4 py-3">
+            <p class="text-sm font-extrabold text-slate-900">Preview Dokumen</p>
+            <a id="orgModalOpenDoc" href="#" target="_blank"
+              class="rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700">
+              Buka di Tab Baru
+            </a>
+          </div>
+          <div class="aspect-[4/3] bg-slate-100">
+            <iframe id="orgModalIframe" class="w-full h-full" src="" allow="autoplay"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL WOW: USER (ADD / EDIT) ===== -->
+<div id="userModal" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+
+  <div class="relative mx-auto flex min-h-full max-w-xl items-center justify-center p-4">
+    <div class="w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b bg-slate-50 px-6 py-5">
+        <div>
+          <p id="userModalBadge" class="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">
+            TAMBAH USER
+          </p>
+          <h3 id="userModalTitle" class="mt-2 text-lg font-extrabold text-slate-900">—</h3>
+          <p id="userModalDesc" class="mt-1 text-sm text-slate-600">—</p>
+        </div>
+
+        <button id="userModalClose"
+          class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+          Tutup
+        </button>
+      </div>
+
+      <form id="userForm" class="px-6 py-6 space-y-4">
+        <input type="hidden" id="userRowNumber" />
+
+        <div>
+          <label class="text-sm font-semibold">Username</label>
+          <input id="userUsername" required
+            class="mt-2 w-full rounded-xl border px-4 py-3 text-sm" placeholder="username" />
+          <p id="userUsernameHint" class="mt-1 text-xs text-slate-500 hidden">
+            Username tidak bisa diubah saat edit.
+          </p>
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold">Nama Lengkap</label>
+          <input id="userNamaLengkap" required
+            class="mt-2 w-full rounded-xl border px-4 py-3 text-sm" placeholder="Nama lengkap (tampil sebagai verifikator)" />
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold">Role</label>
+          <select id="userRole" required class="mt-2 w-full rounded-xl border px-4 py-3 text-sm">
+            <option value="ADMIN">ADMIN</option>
+            <option value="OPERATOR">OPERATOR</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold">Status</label>
+          <select id="userStatus" required class="mt-2 w-full rounded-xl border px-4 py-3 text-sm">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="NONACTIVE">NONACTIVE</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold">Password</label>
+          <input id="userPassword" type="password"
+            class="mt-2 w-full rounded-xl border px-4 py-3 text-sm" placeholder="Isi untuk set / ubah password" />
+          <p class="mt-1 text-xs text-slate-500">
+            Saat edit: kosongkan jika tidak ingin mengganti password.
+          </p>
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="submit" id="userSubmitBtn"
+            class="w-full rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700">
+            Simpan
+          </button>
+
+          <button type="button" id="userCancelBtn"
+            class="w-full rounded-2xl border bg-white px-6 py-3 text-sm font-semibold hover:bg-slate-50">
+            Batal
+          </button>
+        </div>
+
+        <p id="userFormMsg" class="hidden rounded-2xl border px-4 py-3 text-sm font-semibold"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/admin-dashboard.js"></script>
+</body>
+</html>

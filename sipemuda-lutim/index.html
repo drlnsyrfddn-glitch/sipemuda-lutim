@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIPEMUDA LUTIM — Sistem Pendataan Organisasi Kepemudaan</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <meta name="description" content="SIPEMUDA LUTIM - Sistem pendataan organisasi kepemudaan Kabupaten Luwu Timur: data terpusat, terverifikasi, dan transparan." />
+  <meta name="theme-color" content="#4f46e5" />
+
+  <style>
+    html { scroll-behavior: smooth; }
+    ::selection { background: rgba(79, 70, 229, .18); }
+
+    .grain:before{
+      content:"";
+      position:absolute; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+      opacity:.35;
+      pointer-events:none;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .floaty { animation: floaty 8s ease-in-out infinite; }
+
+    .shadow-soft { box-shadow: 0 18px 60px rgba(15, 23, 42, .08); }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800">
+
+  <!-- Background decoration -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden grain">
+    <div class="absolute -top-24 left-1/2 h-[28rem] w-[58rem] -translate-x-1/2 rounded-full bg-indigo-200/45 blur-3xl floaty"></div>
+    <div class="absolute top-24 -left-24 h-80 w-80 rounded-full bg-sky-200/45 blur-3xl floaty" style="animation-delay: .8s;"></div>
+    <div class="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-fuchsia-200/20 blur-3xl floaty" style="animation-delay: 1.6s;"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(15,23,42,0.06),transparent_60%)]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/75 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="#" class="flex items-center gap-4">
+        <img src="assets/logo.png" alt="Logo Kabupaten Luwu Timur" class="h-11 w-11 object-contain" />
+        <div class="leading-tight">
+          <p class="text-sm font-semibold tracking-tight text-slate-900">SIPEMUDA LUTIM</p>
+          <p class="text-xs text-slate-500">Disparpora Kabupaten Luwu Timur</p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-sm font-medium text-slate-700 md:flex">
+        <a href="#fitur" class="hover:text-indigo-600">Fitur</a>
+        <a href="#alur" class="hover:text-indigo-600">Alur</a>
+        <a href="#statistik" class="hover:text-indigo-600">Statistik</a>
+        <a href="#update" class="hover:text-indigo-600">Update</a>
+        <a href="#faq" class="hover:text-indigo-600">FAQ</a>
+        <a href="tentang.html" class="hover:text-indigo-600">Tentang</a>
+      </nav>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="login.html" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          Login
+        </a>
+        <a href="daftar.html" class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">
+          Daftar Organisasi
+        </a>
+      </div>
+
+      <button id="menuBtn" class="md:hidden rounded-xl border border-slate-200 p-2 hover:bg-slate-50" aria-label="Buka menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white">
+      <div class="mx-auto max-w-7xl px-6 py-4">
+        <div class="flex flex-col gap-2 text-sm font-medium text-slate-700">
+          <a href="#fitur" class="rounded-lg px-3 py-2 hover:bg-slate-50">Fitur</a>
+          <a href="#alur" class="rounded-lg px-3 py-2 hover:bg-slate-50">Alur</a>
+          <a href="#statistik" class="rounded-lg px-3 py-2 hover:bg-slate-50">Statistik</a>
+          <a href="#update" class="rounded-lg px-3 py-2 hover:bg-slate-50">Update</a>
+          <a href="#faq" class="rounded-lg px-3 py-2 hover:bg-slate-50">FAQ</a>
+          <a href="tentang.html" class="rounded-lg px-3 py-2 hover:bg-slate-50">Tentang</a>
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <a href="login.html" class="rounded-xl border border-slate-200 px-4 py-2 text-center hover:bg-slate-50">Login</a>
+            <a href="daftar.html" class="rounded-xl bg-indigo-600 px-4 py-2 text-center font-semibold text-white hover:bg-indigo-700">Daftar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="mx-auto max-w-7xl px-6 pb-10 pt-14 md:pb-16 md:pt-20">
+      <div class="grid items-center gap-12 md:grid-cols-2">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            Data terpusat • Verifikasi petugas • Transparansi publik
+          </div>
+
+          <h1 class="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-5xl">
+            Sistem Informasi Pendataan
+            <span class="bg-gradient-to-r from-indigo-600 to-sky-600 bg-clip-text text-transparent">Organisasi Kepemudaan</span>
+            Kabupaten Luwu Timur
+          </h1>
+
+          <p class="mt-5 text-lg text-slate-600">
+            SIPEMUDA LUTIM membantu pendataan organisasi kepemudaan menjadi lebih rapi, akurat, dan mudah diakses.
+            Pendaftaran online, verifikasi oleh operator, dan publikasi daftar organisasi terverifikasi.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="daftar.html" class="rounded-2xl bg-indigo-600 px-6 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">
+              Daftarkan Organisasi
+            </a>
+            <a href="organisasi.html" class="rounded-2xl border border-slate-200 bg-white px-6 py-3 text-center text-sm font-semibold text-slate-800 hover:bg-slate-50">
+              Lihat Daftar Terverifikasi
+            </a>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3 text-xs text-slate-600">
+            <span class="rounded-full border border-slate-200 bg-white px-3 py-1">Form Digital</span>
+            <span class="rounded-full border border-slate-200 bg-white px-3 py-1">Database Cloud</span>
+            <span class="rounded-full border border-slate-200 bg-white px-3 py-1">Jejak Verifikasi</span>
+            <span class="rounded-full border border-slate-200 bg-white px-3 py-1">Export Rekap</span>
+          </div>
+        </div>
+
+        <!-- Premium hero panel -->
+        <div class="relative">
+          <div class="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-indigo-200/45 via-white to-sky-200/45 blur-2xl"></div>
+
+          <div class="rounded-[2rem] border border-slate-200 bg-white/80 backdrop-blur p-6 shadow-soft">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <img src="assets/logo.png" class="h-11 w-11 object-contain" alt="Logo Kabupaten Luwu Timur" />
+                <div>
+                  <p class="text-sm font-extrabold text-slate-900">Disparpora</p>
+                  <p class="text-xs text-slate-500">Kabupaten Luwu Timur</p>
+                </div>
+              </div>
+              <span id="systemBadge" class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+                Memuat data…
+              </span>
+            </div>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <p class="text-xs font-semibold text-slate-500">Organisasi Terverifikasi</p>
+                <p class="mt-2 text-sm font-bold text-slate-900"><span id="heroVerified">—</span> organisasi</p>
+                <p class="mt-1 text-xs text-slate-600">Data publik (VERIFIED)</p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <p class="text-xs font-semibold text-slate-500">Sebaran Kecamatan</p>
+                <p class="mt-2 text-sm font-bold text-slate-900"><span id="heroKecamatan">—</span> kecamatan</p>
+                <p class="mt-1 text-xs text-slate-600">Terdata di sistem</p>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-4">
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-bold text-slate-900">Update terakhir</p>
+                <p class="text-xs font-semibold text-indigo-700" id="heroUpdated">—</p>
+              </div>
+
+              <div class="mt-3 space-y-2">
+                <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                    <p class="text-xs font-semibold text-slate-700">Publik aman</p>
+                  </div>
+                  <p class="text-xs font-extrabold text-slate-900">Tanpa dokumen</p>
+                </div>
+
+                <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-indigo-500"></span>
+                    <p class="text-xs font-semibold text-slate-700">Verifikasi</p>
+                  </div>
+                  <p class="text-xs font-extrabold text-slate-900">Operator</p>
+                </div>
+
+                <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-slate-400"></span>
+                    <p class="text-xs font-semibold text-slate-700">Rekap</p>
+                  </div>
+                  <p class="text-xs font-extrabold text-slate-900">Siap export</p>
+                </div>
+              </div>
+
+              <p class="mt-3 text-[11px] text-slate-500">
+                Data ditarik otomatis dari Database SIPEMUDA-LUTIM (publik).
+              </p>
+            </div>
+          </div>
+
+          <!-- Logos strip -->
+          <div class="mt-6 rounded-3xl border border-slate-200 bg-white/70 p-6 md:p-7">
+            <p class="text-center text-sm font-semibold text-slate-600">
+              Mendukung Transformasi Digital & Reformasi Birokrasi
+            </p>
+
+            <div class="mt-5 grid items-center gap-6 md:grid-cols-3">
+              <div class="flex justify-center">
+                <img src="assets/lutim-juara.png" alt="Lutim Juara" class="h-20 object-contain opacity-90 hover:opacity-100 transition" />
+              </div>
+              <div class="flex justify-center">
+                <img src="assets/bangga.png" alt="Bangga Melayani Bangsa" class="h-16 object-contain opacity-90 hover:opacity-100 transition" />
+              </div>
+              <div class="flex justify-center">
+                <img src="assets/berakhlak.png" alt="BerAKHLAK" class="h-14 object-contain opacity-90 hover:opacity-100 transition" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="fitur" class="mx-auto max-w-7xl px-6 py-16">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900">Fitur Utama</h2>
+          <p class="mt-2 max-w-2xl text-slate-600">
+            Sistem dirancang untuk mempercepat pendataan, meningkatkan akurasi, dan memastikan transparansi publik.
+          </p>
+        </div>
+        <a href="organisasi.html" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 hover:text-indigo-800">
+          Lihat daftar terverifikasi <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <div class="group rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="flex items-center justify-between">
+            <div class="rounded-2xl bg-indigo-50 p-3">📝</div>
+            <span class="rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-600">Form Digital</span>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-slate-900">Pendaftaran Online</h3>
+          <p class="mt-2 text-sm text-slate-600">Input data cepat dan konsisten melalui form digital yang terstruktur.</p>
+        </div>
+
+        <div class="group rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="flex items-center justify-between">
+            <div class="rounded-2xl bg-sky-50 p-3">☁️</div>
+            <span class="rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-600">Cloud</span>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-slate-900">Database Terpusat</h3>
+          <p class="mt-2 text-sm text-slate-600">Data tersimpan rapi, mudah dicari, dan siap untuk kebutuhan laporan.</p>
+        </div>
+
+        <div class="group rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="flex items-center justify-between">
+            <div class="rounded-2xl bg-emerald-50 p-3">✅</div>
+            <span class="rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-600">Valid</span>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-slate-900">Verifikasi & Publikasi</h3>
+          <p class="mt-2 text-sm text-slate-600">Hanya data yang sah tampil pada daftar publik.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section id="alur" class="bg-slate-50">
+      <div class="mx-auto max-w-7xl px-6 py-16">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900">Alur Pendaftaran</h2>
+            <p class="mt-2 max-w-2xl text-slate-600">Proses sederhana dan jelas untuk menjaga kualitas data.</p>
+          </div>
+          <a href="daftar.html" class="inline-flex items-center justify-center rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700">
+            Daftar Sekarang
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500">Langkah 01</p>
+            <p class="mt-2 text-lg font-bold text-slate-900">Isi Form Pendaftaran</p>
+            <p class="mt-2 text-sm text-slate-600">Lengkapi data organisasi sesuai kondisi aktual.</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500">Langkah 02</p>
+            <p class="mt-2 text-lg font-bold text-slate-900">Menunggu Verifikasi</p>
+            <p class="mt-2 text-sm text-slate-600">Operator melakukan pemeriksaan dan validasi.</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500">Langkah 03</p>
+            <p class="mt-2 text-lg font-bold text-slate-900">Tampil di Daftar Resmi</p>
+            <p class="mt-2 text-sm text-slate-600">Organisasi terverifikasi tampil untuk publik.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats (REAL) -->
+    <section id="statistik" class="mx-auto max-w-7xl px-6 py-16">
+      <div class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900">Statistik (Realtime)</h2>
+            <p class="mt-2 max-w-2xl text-slate-600">
+              Data dihitung otomatis dari daftar organisasi <b>VERIFIED</b>.
+            </p>
+          </div>
+          <a href="organisasi.html" class="text-sm font-semibold text-indigo-700 hover:text-indigo-800">
+            Lihat daftar →
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-4">
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 text-center">
+            <p class="text-xs font-semibold text-slate-500">Organisasi Terverifikasi</p>
+            <p class="mt-3 text-4xl font-extrabold text-slate-900">
+              <span class="countup" id="statVerified" data-target="0">0</span>
+            </p>
+            <p class="mt-2 text-sm text-slate-600">Organisasi</p>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 text-center">
+            <p class="text-xs font-semibold text-slate-500">Kecamatan Terdata</p>
+            <p class="mt-3 text-4xl font-extrabold text-slate-900">
+              <span class="countup" id="statKecamatan" data-target="0">0</span>
+            </p>
+            <p class="mt-2 text-sm text-slate-600">Kecamatan</p>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 text-center">
+            <p class="text-xs font-semibold text-slate-500">Jenis Organisasi</p>
+            <p class="mt-3 text-4xl font-extrabold text-slate-900">
+              <span class="countup" id="statJenis" data-target="0">0</span>
+            </p>
+            <p class="mt-2 text-sm text-slate-600">Kategori</p>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 text-center">
+            <p class="text-xs font-semibold text-slate-500">Update</p>
+            <p class="mt-3 text-2xl font-extrabold text-slate-900" id="statUpdatedText">—</p>
+            <p class="mt-2 text-sm text-slate-600">Waktu lokal</p>
+          </div>
+        </div>
+
+        <p class="mt-6 text-xs text-slate-500">
+          *Statistik bersifat publik dan tidak menampilkan dokumen/kontak internal.
+        </p>
+      </div>
+    </section>
+
+    <!-- Update terbaru -->
+    <section id="update" class="mx-auto max-w-7xl px-6 pb-16">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900">Update Terbaru</h2>
+          <p class="mt-2 max-w-2xl text-slate-600">
+            Organisasi yang paling baru diverifikasi (publik).
+          </p>
+        </div>
+        <a href="organisasi.html" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 hover:text-indigo-800">
+          Lihat semua <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div id="latestWrap" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-2xl border bg-slate-50 p-5 text-sm text-slate-600">Memuat update terbaru…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="bg-slate-50">
+      <div class="mx-auto max-w-7xl px-6 py-16">
+        <div class="max-w-3xl">
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900">Pertanyaan Umum</h2>
+          <p class="mt-2 text-slate-600">Jawaban cepat untuk hal-hal yang sering ditanyakan.</p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <details class="rounded-3xl border border-slate-200 bg-white p-6">
+            <summary class="cursor-pointer list-none text-base font-semibold text-slate-900">
+              Apakah data langsung tampil setelah mendaftar?
+            </summary>
+            <p class="mt-3 text-sm text-slate-600">
+              Tidak. Data akan melalui verifikasi petugas terlebih dahulu sebelum ditampilkan pada daftar publik.
+            </p>
+          </details>
+
+          <details class="rounded-3xl border border-slate-200 bg-white p-6">
+            <summary class="cursor-pointer list-none text-base font-semibold text-slate-900">
+              Apakah dokumen organisasi bisa dilihat publik?
+            </summary>
+            <p class="mt-3 text-sm text-slate-600">
+              Tidak. Untuk menjaga privasi dan keamanan, dokumen pendukung tidak ditampilkan pada halaman publik.
+            </p>
+          </details>
+
+          <details class="rounded-3xl border border-slate-200 bg-white p-6">
+            <summary class="cursor-pointer list-none text-base font-semibold text-slate-900">
+              Bagaimana jika ada kesalahan data?
+            </summary>
+            <p class="mt-3 text-sm text-slate-600">
+              Anda dapat mengajukan koreksi melalui kanal resmi Disparpora (Email/WA layanan).
+            </p>
+          </details>
+
+          <details class="rounded-3xl border border-slate-200 bg-white p-6">
+            <summary class="cursor-pointer list-none text-base font-semibold text-slate-900">
+              Apakah sistem ini berbayar?
+            </summary>
+            <p class="mt-3 text-sm text-slate-600">
+              Tidak. SIPEMUDA LUTIM merupakan layanan pendataan untuk organisasi kepemudaan di Kabupaten Luwu Timur.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section id="kontak" class="border-t border-slate-200 bg-white">
+      <div class="mx-auto max-w-7xl px-6 py-16">
+        <div class="grid gap-10 lg:grid-cols-3">
+
+          <div class="rounded-[2rem] border border-slate-200 bg-slate-50 p-8">
+            <h3 class="text-xl font-extrabold text-slate-900">Kontak & Layanan</h3>
+            <p class="mt-2 text-sm text-slate-600">
+              Hubungi kami untuk bantuan pendaftaran dan pendataan.
+            </p>
+
+            <div class="mt-6 space-y-4 text-sm text-slate-700">
+              <div class="flex gap-3">
+                <div class="mt-0.5 h-9 w-9 shrink-0 rounded-2xl bg-white border border-slate-200 flex items-center justify-center">🏢</div>
+                <div>
+                  <p class="font-semibold text-slate-900">Alamat</p>
+                  <p class="text-slate-600">Jl. Soekrno-Hatta, Kec. Malili Kab. Luwu Timur, Sulawesi Selatan Kode Pos 92981</p>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <div class="mt-0.5 h-9 w-9 shrink-0 rounded-2xl bg-white border border-slate-200 flex items-center justify-center">📞</div>
+                <div>
+                  <p class="font-semibold text-slate-900">Telepon/WhatsApp</p>
+                  <p class="text-slate-600">Isi nomor layanan</p>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <div class="mt-0.5 h-9 w-9 shrink-0 rounded-2xl bg-white border border-slate-200 flex items-center justify-center">✉️</div>
+                <div>
+                  <p class="font-semibold text-slate-900">Email</p>
+                  <p class="text-slate-600">disparmudora@luwutimurkab.go.id</p>
+                </div>
+              </div>
+
+              <div class="flex gap-3">
+                <div class="mt-0.5 h-9 w-9 shrink-0 rounded-2xl bg-white border border-slate-200 flex items-center justify-center">🕘</div>
+                <div>
+                  <p class="font-semibold text-slate-900">Jam Layanan</p>
+                  <p class="text-slate-600">Senin–Jumat • 08.00–16.00 WITA</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-2 gap-3">
+              <a href="daftar.html" class="rounded-2xl bg-indigo-600 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-indigo-700">
+                Daftar
+              </a>
+              <a href="organisasi.html" class="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center text-sm font-semibold text-slate-800 hover:bg-slate-50">
+                Cek Data
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2">
+            <div class="grid gap-8 md:grid-cols-3">
+              <div>
+                <div class="flex items-center gap-3">
+                  <img src="assets/logo.png" alt="Logo Kabupaten Luwu Timur" class="h-10 w-10 object-contain" />
+                  <div>
+                    <p class="font-extrabold text-slate-900">SIPEMUDA LUTIM</p>
+                    <p class="text-xs text-slate-500">Disparpora Kabupaten Luwu Timur</p>
+                  </div>
+                </div>
+
+                <p class="mt-4 text-sm text-slate-600">
+                  Sistem pendataan organisasi kepemudaan yang terpusat, terverifikasi, dan transparan.
+                </p>
+              </div>
+
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">Layanan</p>
+                <ul class="mt-4 space-y-3 text-sm text-slate-600">
+                  <li><a class="hover:text-indigo-700" href="daftar.html">Pendaftaran Organisasi</a></li>
+                  <li><a class="hover:text-indigo-700" href="organisasi.html">Daftar Terverifikasi</a></li>
+                  <li><a class="hover:text-indigo-700" href="#statistik">Statistik</a></li>
+                  <li><a class="hover:text-indigo-700" href="#faq">FAQ</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">Akses</p>
+                <ul class="mt-4 space-y-3 text-sm text-slate-600">
+                  <li><a class="hover:text-indigo-700" href="tentang.html">Tentang SIPEMUDA</a></li>
+                  <li><a class="hover:text-indigo-700" href="login.html">Login</a></li>
+                  <li><a class="hover:text-indigo-700" href="#kontak">Kontak</a></li>
+                </ul>
+
+                <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <p class="text-xs font-semibold text-slate-500">Catatan</p>
+                  <p class="mt-1 text-xs text-slate-600">
+                    Data publik menampilkan organisasi yang telah diverifikasi petugas.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-col gap-4 border-t border-slate-200 pt-6 md:flex-row md:items-center md:justify-between">
+              <p class="text-xs text-slate-500">
+                © <span id="year"></span> SIPEMUDA LUTIM — Disparpora Kab. Luwu Timur
+              </p>
+
+              <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-slate-600">
+                <a href="tentang.html" class="hover:text-indigo-700">Tentang</a>
+                <a href="#faq" class="hover:text-indigo-700">FAQ</a>
+                <a href="#kontak" class="hover:text-indigo-700">Kontak</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ===== CONFIG
+    const BASE_URL = "https://script.google.com/macros/s/AKfycbx39zYDkWJOAdM3jHsalXlee3ZQt4C0a8u0ifeFIpAPmE0phICPNau89SuH6FfnoUx5oA/exec";
+    const DAFTAR_KECAMATAN = [
+      "Angkona","Burau","Kalaena","Malili","Mangkutana","Nuha",
+      "Tomoni","Tomoni Timur","Towuti","Wotu","Wasuponda"
+    ];
+
+    // Mobile menu
+    const btn = document.getElementById("menuBtn");
+    const menu = document.getElementById("mobileMenu");
+    btn?.addEventListener("click", () => menu.classList.toggle("hidden"));
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ===== Count-up animation
+    function animateCount(el, target, duration = 1100) {
+      const start = 0;
+      const startTime = performance.now();
+      const small = target <= 15;
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.floor(start + (target - start) * eased);
+        el.textContent = small ? String(value) : value.toLocaleString("id-ID");
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = small ? String(target) : target.toLocaleString("id-ID");
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function setTarget(id, value) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute("data-target", String(value));
+      el.textContent = "0";
+    }
+
+    // ===== Helpers
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[m]));
+    }
+
+    function fmtDateTimeID(d) {
+      return new Date(d).toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" });
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(BASE_URL, { method: "POST", body: JSON.stringify(payload) });
+      const text = await res.text();
+      return JSON.parse(text);
+    }
+
+    // ===== Load realtime public data (verified only)
+    async function loadPublicStats() {
+      const systemBadge = document.getElementById("systemBadge");
+      const heroVerified = document.getElementById("heroVerified");
+      const heroKecamatan = document.getElementById("heroKecamatan");
+      const heroUpdated = document.getElementById("heroUpdated");
+
+      const statUpdatedText = document.getElementById("statUpdatedText");
+      const latestWrap = document.getElementById("latestWrap");
+
+      try {
+        systemBadge.textContent = "Memuat data…";
+        systemBadge.className = "rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700";
+
+        const data = await apiPost({ action: "listVerifiedPublic" });
+        if (!data.ok) throw new Error(data.error || "Gagal memuat data");
+
+        const rows = Array.isArray(data.rows) ? data.rows : [];
+
+        // === Stats
+        const totalVerified = rows.length;
+
+        const kecSet = new Set();
+        const jenisSet = new Set();
+        rows.forEach(r => {
+          const k = String(r.kecamatan || "").trim();
+          const j = String(r.jenis || "").trim();
+          if (k) kecSet.add(k);
+          if (j) jenisSet.add(j);
+        });
+
+        const kecTerdata = kecSet.size;
+        const jenisCount = jenisSet.size;
+
+        // hero
+        heroVerified.textContent = totalVerified.toLocaleString("id-ID");
+        heroKecamatan.textContent = `${kecTerdata}/${DAFTAR_KECAMATAN.length}`;
+        const nowStr = fmtDateTimeID(Date.now());
+        heroUpdated.textContent = nowStr;
+
+        // badge
+        systemBadge.textContent = "Online • Data terhubung";
+        systemBadge.className = "rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800";
+
+        // stats section (count-up targets)
+        setTarget("statVerified", totalVerified);
+        setTarget("statKecamatan", kecTerdata);
+        setTarget("statJenis", jenisCount);
+        statUpdatedText.textContent = nowStr;
+
+        // === Latest cards
+        // Urutkan by verifiedAt (desc). Jika kosong, fallback createdAt.
+        const sorted = [...rows].sort((a,b) => {
+          const ad = new Date(a.verifiedAt || a.createdAt || 0).getTime();
+          const bd = new Date(b.verifiedAt || b.createdAt || 0).getTime();
+          return (bd||0) - (ad||0);
+        });
+
+        const latest = sorted.slice(0, 6);
+        if (!latest.length) {
+          latestWrap.innerHTML = `<div class="rounded-2xl border bg-slate-50 p-5 text-sm text-slate-600">Belum ada data terverifikasi.</div>`;
+        } else {
+          latestWrap.innerHTML = latest.map(r => {
+            const nama = escapeHtml(r.namaOrganisasi || "-");
+            const kec = escapeHtml(r.kecamatan || "-");
+            const desa = escapeHtml(r.desa || "-");
+            const jenis = escapeHtml(r.jenis || "-");
+            const noSK = escapeHtml(r.noSK || "-");
+            const when = r.verifiedAt ? fmtDateTimeID(r.verifiedAt) : "—";
+
+            return `
+              <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md transition">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-slate-500">Organisasi Terverifikasi</p>
+                    <p class="mt-1 font-extrabold text-slate-900 truncate">${nama}</p>
+                    <p class="mt-1 text-xs text-slate-600"><span class="font-semibold">No. SK/Akta:</span> ${noSK}</p>
+                  </div>
+                  <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-800">
+                    VERIFIED
+                  </span>
+                </div>
+
+                <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+                  <div class="rounded-2xl border bg-slate-50 p-3">
+                    <p class="text-xs font-semibold text-slate-500">Kecamatan</p>
+                    <p class="mt-1 font-semibold text-slate-900">${kec}</p>
+                  </div>
+                  <div class="rounded-2xl border bg-slate-50 p-3">
+                    <p class="text-xs font-semibold text-slate-500">Desa/Kelurahan</p>
+                    <p class="mt-1 font-semibold text-slate-900">${desa}</p>
+                  </div>
+                </div>
+
+                <p class="mt-3 text-xs text-slate-600"><span class="font-semibold">Jenis:</span> ${jenis}</p>
+                <p class="mt-1 text-xs text-slate-500">Update: ${escapeHtml(when)}</p>
+
+                <div class="mt-4">
+                  <a href="organisasi-detail.html?id=${encodeURIComponent(r.id)}"
+                     class="inline-flex w-full items-center justify-center rounded-2xl bg-indigo-600 px-4 py-2 text-sm font-extrabold text-white hover:bg-indigo-700">
+                    Lihat Detail
+                  </a>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        // Count-up run once when stats visible
+        const statsSection = document.getElementById("statistik");
+        let counted = false;
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !counted) {
+              counted = true;
+              document.querySelectorAll(".countup").forEach(el => {
+                const target = Number(el.getAttribute("data-target") || "0");
+                animateCount(el, target);
+              });
+            }
+          });
+        }, { threshold: 0.35 });
+        observer.observe(statsSection);
+
+      } catch (err) {
+        console.error(err);
+        // fallback UI
+        systemBadge.textContent = "Offline • Data belum terhubung";
+        systemBadge.className = "rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-800";
+        document.getElementById("heroUpdated").textContent = "—";
+        document.getElementById("statUpdatedText").textContent = "—";
+        const latestWrap = document.getElementById("latestWrap");
+        latestWrap.innerHTML = `
+          <div class="rounded-2xl border bg-rose-50 p-5 text-sm text-rose-700 font-semibold">
+            Gagal memuat data publik. Pastikan Apps Script sudah deploy dan action <code>listVerifiedPublic</code> tersedia.
+          </div>
+        `;
+      }
+    }
+
+    loadPublicStats();
+  </script>
+</body>
+</html>

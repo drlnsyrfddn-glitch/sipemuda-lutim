@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang — SIPEMUDA LUTIM</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Tentang SIPEMUDA LUTIM — Sistem Pendataan Organisasi Kepemudaan Disparpora Kabupaten Luwu Timur." />
+  <meta name="theme-color" content="#4f46e5" />
+
+  <style>
+    html { scroll-behavior: smooth; }
+    ::selection { background: rgba(79, 70, 229, .18); }
+
+    /* Grain overlay (premium feel) */
+    .grain:before{
+      content:"";
+      position:absolute; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+      opacity:.35;
+      pointer-events:none;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .floaty { animation: floaty 8s ease-in-out infinite; }
+    .shadow-soft { box-shadow: 0 18px 60px rgba(15, 23, 42, .08); }
+
+    /* Parallax section */
+    .parallax {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(226,232,240,1);
+      box-shadow: 0 18px 60px rgba(15, 23, 42, .08);
+      background:
+        radial-gradient(ellipse at top, rgba(79,70,229,.18), transparent 55%),
+        radial-gradient(ellipse at bottom, rgba(14,165,233,.16), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.72));
+    }
+
+    .parallax-bg {
+      position: absolute;
+      inset: -20%;
+      background-image: url("assets/lutim-juara.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: min(720px, 80vw);
+      opacity: .12;
+      transform: translate3d(0,0,0);
+      will-change: transform;
+      filter: saturate(1.05);
+      pointer-events: none;
+    }
+
+    /* Disable JS parallax on reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .parallax-bg { transform: none !important; }
+    }
+
+    /* Lightbox */
+    .lb-hidden { display:none; }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800">
+
+  <!-- Background decoration -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden grain">
+    <div class="absolute -top-24 left-1/2 h-[28rem] w-[58rem] -translate-x-1/2 rounded-full bg-indigo-200/45 blur-3xl floaty"></div>
+    <div class="absolute top-24 -left-24 h-80 w-80 rounded-full bg-sky-200/45 blur-3xl floaty" style="animation-delay: .8s;"></div>
+    <div class="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-fuchsia-200/20 blur-3xl floaty" style="animation-delay: 1.6s;"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(15,23,42,0.06),transparent_60%)]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/75 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="index.html" class="flex items-center gap-4">
+        <img src="assets/logo.png" alt="Logo Kabupaten Luwu Timur" class="h-11 w-11 object-contain" />
+        <div class="leading-tight">
+          <p class="text-sm font-semibold tracking-tight text-slate-900">SIPEMUDA LUTIM</p>
+          <p class="text-xs text-slate-500">Disparpora Kabupaten Luwu Timur</p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-sm font-medium text-slate-700 md:flex">
+        <a href="index.html#fitur" class="hover:text-indigo-600">Fitur</a>
+        <a href="index.html#alur" class="hover:text-indigo-600">Alur</a>
+        <a href="index.html#statistik" class="hover:text-indigo-600">Statistik</a>
+        <a href="index.html#faq" class="hover:text-indigo-600">FAQ</a>
+        <a href="tentang.html" class="text-indigo-700 font-extrabold">Tentang</a>
+      </nav>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="login.html" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          Login
+        </a>
+        <a href="daftar.html" class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">
+          Daftar Organisasi
+        </a>
+      </div>
+
+      <button id="menuBtn" class="md:hidden rounded-xl border border-slate-200 p-2 hover:bg-slate-50" aria-label="Buka menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white">
+      <div class="mx-auto max-w-7xl px-6 py-4">
+        <div class="flex flex-col gap-2 text-sm font-medium text-slate-700">
+          <a href="index.html#fitur" class="rounded-lg px-3 py-2 hover:bg-slate-50">Fitur</a>
+          <a href="index.html#alur" class="rounded-lg px-3 py-2 hover:bg-slate-50">Alur</a>
+          <a href="index.html#statistik" class="rounded-lg px-3 py-2 hover:bg-slate-50">Statistik</a>
+          <a href="index.html#faq" class="rounded-lg px-3 py-2 hover:bg-slate-50">FAQ</a>
+          <a href="tentang.html" class="rounded-lg px-3 py-2 bg-indigo-50 text-indigo-700">Tentang</a>
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <a href="login.html" class="rounded-xl border border-slate-200 px-4 py-2 text-center hover:bg-slate-50">Login</a>
+            <a href="daftar.html" class="rounded-xl bg-indigo-600 px-4 py-2 text-center font-semibold text-white hover:bg-indigo-700">Daftar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-6 py-12 md:py-16">
+
+    <!-- HERO -->
+    <section class="grid gap-10 md:grid-cols-2 md:items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700">
+          <span class="h-2 w-2 rounded-full bg-indigo-600"></span>
+          Tentang Sistem
+        </div>
+
+        <h1 class="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-5xl">
+          SIPEMUDA LUTIM
+          <span class="bg-gradient-to-r from-indigo-600 to-sky-600 bg-clip-text text-transparent">V1.0</span>
+        </h1>
+
+        <p class="mt-5 text-lg text-slate-600">
+          SIPEMUDA LUTIM adalah Sistem Informasi Pendataan Organisasi Kepemudaan untuk Disparpora Kabupaten Luwu Timur:
+          pendaftaran online, verifikasi petugas, serta publikasi daftar organisasi yang telah terverifikasi secara aman.
+        </p>
+
+        <!-- Badge Inovasi ASN Muda -->
+        <div class="mt-6 inline-flex items-center gap-2 rounded-2xl border border-indigo-200 bg-indigo-50/70 px-4 py-2 text-sm font-semibold text-indigo-800">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-indigo-600 text-white">★</span>
+          Inovasi ASN Muda — Gagasan CPNS (Latsar)
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="daftar.html" class="rounded-2xl bg-indigo-600 px-6 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">
+            Daftarkan Organisasi
+          </a>
+          <a href="organisasi.html" class="rounded-2xl border border-slate-200 bg-white px-6 py-3 text-center text-sm font-semibold text-slate-800 hover:bg-slate-50">
+            Lihat Data Terverifikasi
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: logo stack (clickable lightbox) -->
+      <div class="relative">
+        <div class="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-indigo-200/45 via-white to-sky-200/45 blur-2xl"></div>
+
+        <div class="rounded-[2rem] border border-slate-200 bg-white/80 backdrop-blur p-6 shadow-soft">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-extrabold text-slate-900">Identitas & Nilai</p>
+            <span class="text-xs font-semibold text-slate-500">Klik untuk zoom</span>
+          </div>
+
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <button class="group text-left" data-lb-src="assets/berakhlak.png" data-lb-title="BerAKHLAK — Core Values ASN">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 transition group-hover:bg-white">
+                <img src="assets/berakhlak.png" alt="BerAKHLAK" class="h-14 w-full object-contain" />
+                <p class="mt-3 text-xs font-semibold text-slate-700">BerAKHLAK</p>
+                <p class="text-xs text-slate-500">Nilai ASN</p>
+              </div>
+            </button>
+
+            <button class="group text-left" data-lb-src="assets/bangga.png" data-lb-title="#BanggaMelayaniBangsa">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 transition group-hover:bg-white">
+                <img src="assets/bangga.png" alt="#BanggaMelayaniBangsa" class="h-14 w-full object-contain" />
+                <p class="mt-3 text-xs font-semibold text-slate-700">#BanggaMelayaniBangsa</p>
+                <p class="text-xs text-slate-500">Spirit pelayanan</p>
+              </div>
+            </button>
+
+            <button class="group text-left" data-lb-src="assets/logo.png" data-lb-title="Kabupaten Luwu Timur">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 transition group-hover:bg-white">
+                <img src="assets/logo.png" alt="Logo Kabupaten Luwu Timur" class="h-14 w-full object-contain" />
+                <p class="mt-3 text-xs font-semibold text-slate-700">Luwu Timur</p>
+                <p class="text-xs text-slate-500">Identitas daerah</p>
+              </div>
+            </button>
+
+            <button class="group text-left" data-lb-src="assets/lutim-juara.png" data-lb-title="Lutim Juara — Maju dan Sejahtera">
+              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 transition group-hover:bg-white">
+                <img src="assets/lutim-juara.png" alt="Lutim Juara" class="h-14 w-full object-contain" />
+                <p class="mt-3 text-xs font-semibold text-slate-700">Lutim Juara</p>
+                <p class="text-xs text-slate-500">Maju & sejahtera</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARALLAX BANNER + OVERLAY TEXT -->
+    <section class="mt-12">
+      <div class="parallax p-7 md:p-10">
+        <div class="parallax-bg" id="parallaxBg"></div>
+
+        <div class="relative">
+          <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700">
+            <span class="h-2 w-2 rounded-full bg-indigo-600"></span>
+            Showcase Digitalisasi (Aman & Terukur)
+          </div>
+
+          <h2 class="mt-4 text-2xl md:text-3xl font-extrabold text-slate-900">
+            Pendataan organisasi kepemudaan yang rapi,
+            <span class="bg-gradient-to-r from-indigo-600 to-sky-600 bg-clip-text text-transparent">terverifikasi</span>,
+            dan siap jadi etalase layanan publik.
+          </h2>
+
+          <p class="mt-3 max-w-3xl text-sm md:text-base text-slate-600">
+            Publik hanya melihat data non-sensitif. Dokumen, kontak, dan informasi detail tetap aman di internal dashboard.
+          </p>
+
+          <!-- overlay “pill” highlights -->
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-xs font-semibold text-slate-700">Rekap & Monitoring</span>
+            <span class="rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-xs font-semibold text-slate-700">Statistik Realtime</span>
+            <span class="rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-xs font-semibold text-slate-700">Verifikator Tercatat</span>
+            <span class="rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-xs font-semibold text-slate-700">Akses Publik Terbatas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="mt-12 grid gap-6 lg:grid-cols-3">
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- Publik vs private -->
+        <div class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-soft">
+          <h2 class="text-lg font-extrabold text-slate-900">Apa yang ditampilkan ke publik?</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Halaman publik menampilkan data organisasi dengan status <span class="font-semibold">VERIFIED</span>.
+            Sistem sengaja membatasi data sensitif demi keamanan.
+          </p>
+
+          <div class="mt-5 grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+              <p class="text-xs font-semibold text-emerald-800">Ditampilkan</p>
+              <ul class="mt-3 space-y-2 text-sm text-emerald-900/90">
+                <li>• Nama organisasi, jenis</li>
+                <li>• Kecamatan/Desa (ringkas)</li>
+                <li>• Tahun berdiri, ringkasan program kerja</li>
+                <li>• Status terverifikasi</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-rose-200 bg-rose-50/60 p-4">
+              <p class="text-xs font-semibold text-rose-800">Tidak ditampilkan</p>
+              <ul class="mt-3 space-y-2 text-sm text-rose-900/90">
+                <li>• Dokumen (PDF / fileUrl)</li>
+                <li>• Nomor WhatsApp & email</li>
+                <li>• Alamat detail</li>
+                <li>• Data internal verifikasi</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-xs font-semibold text-slate-500">Catatan</p>
+            <p class="mt-1 text-sm text-slate-700">
+              Jika ada perubahan kepengurusan atau koreksi data, organisasi dapat melakukan pembaruan melalui Disparpora.
+            </p>
+          </div>
+        </div>
+
+        <!-- Alur -->
+        <div class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-soft">
+          <h2 class="text-lg font-extrabold text-slate-900">Alur kerja SIPEMUDA</h2>
+          <div class="mt-4 grid gap-4 md:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <p class="text-xs font-semibold text-slate-500">1) Pendaftaran</p>
+              <p class="mt-2 text-sm font-semibold text-slate-800">Organisasi mengisi form & upload PDF (maks 2MB).</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <p class="text-xs font-semibold text-slate-500">2) Verifikasi</p>
+              <p class="mt-2 text-sm font-semibold text-slate-800">Operator memeriksa data & dokumen melalui dashboard.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <p class="text-xs font-semibold text-slate-500">3) Publikasi</p>
+              <p class="mt-2 text-sm font-semibold text-slate-800">Jika VERIFIED, data tampil di direktori publik.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inisiatif & pengembangan (Latsar CPNS) -->
+        <div class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-soft">
+          <h2 class="text-lg font-extrabold text-slate-900">Inisiatif & Pengembangan</h2>
+
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            SIPEMUDA LUTIM dikembangkan sebagai bagian dari gagasan inovasi pelayanan publik oleh CPNS
+            Disparpora Kabupaten Luwu Timur dalam rangka mengikuti Pelatihan Dasar (Latsar) CPNS.
+          </p>
+
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Aplikasi ini menjadi bentuk komitmen terhadap digitalisasi layanan, peningkatan tata kelola data kepemudaan,
+            serta transparansi informasi yang aman dan terstruktur.
+          </p>
+
+          <div class="mt-4 rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4">
+            <p class="text-xs font-semibold text-indigo-800">Nilai yang diusung</p>
+            <ul class="mt-3 space-y-2 text-sm text-indigo-900/90">
+              <li>• Berorientasi pelayanan</li>
+              <li>• Akuntabel dan transparan</li>
+              <li>• Adaptif terhadap transformasi digital</li>
+              <li>• Kolaboratif dalam pembinaan organisasi kepemudaan</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Gallery (click-to-zoom) -->
+        <section class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-soft">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="text-lg font-extrabold text-slate-900">Galeri Identitas</h2>
+            <p class="text-xs font-semibold text-slate-500">Klik gambar untuk zoom</p>
+          </div>
+
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <button class="group" data-lb-src="assets/berakhlak.png" data-lb-title="BerAKHLAK — Core Values ASN">
+              <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <img src="assets/berakhlak.png" alt="BerAKHLAK" class="h-28 w-full object-contain p-4 transition group-hover:scale-[1.03]" />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/70 to-transparent p-3">
+                  <p class="text-xs font-semibold text-white">BerAKHLAK</p>
+                </div>
+              </div>
+            </button>
+
+            <button class="group" data-lb-src="assets/logo.png" data-lb-title="Kabupaten Luwu Timur">
+              <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <img src="assets/logo.png" alt="Logo Luwu Timur" class="h-28 w-full object-contain p-4 transition group-hover:scale-[1.03]" />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/70 to-transparent p-3">
+                  <p class="text-xs font-semibold text-white">Luwu Timur</p>
+                </div>
+              </div>
+            </button>
+
+            <button class="group" data-lb-src="assets/lutim-juara.png" data-lb-title="Lutim Juara — Maju dan Sejahtera">
+              <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <img src="assets/lutim-juara.png" alt="Lutim Juara" class="h-28 w-full object-contain p-4 transition group-hover:scale-[1.03]" />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/70 to-transparent p-3">
+                  <p class="text-xs font-semibold text-white">Lutim Juara</p>
+                </div>
+              </div>
+            </button>
+
+            <button class="group" data-lb-src="assets/bangga.png" data-lb-title="#BanggaMelayaniBangsa">
+              <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <img src="assets/bangga.png" alt="#BanggaMelayaniBangsa" class="h-28 w-full object-contain p-4 transition group-hover:scale-[1.03]" />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/70 to-transparent p-3">
+                  <p class="text-xs font-semibold text-white">#BanggaMelayaniBangsa</p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="space-y-6">
+
+        <div class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-soft" id="kontak">
+          <h3 class="text-sm font-extrabold text-slate-900">Kontak</h3>
+          <p class="mt-2 text-sm text-slate-600">
+            Untuk bantuan pendaftaran atau koreksi data, silakan hubungi Disparpora Kabupaten Luwu Timur.
+          </p>
+
+          <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-xs font-semibold text-slate-500">Jam layanan</p>
+            <p class="mt-1 text-sm font-semibold text-slate-800">Senin–Jumat • 08.00–16.00 WITA</p>
+          </div>
+
+          <div class="mt-4 flex gap-2">
+            <a href="daftar.html" class="flex-1 rounded-2xl bg-indigo-600 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-indigo-700">Daftar</a>
+            <a href="organisasi.html" class="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center text-sm font-semibold text-slate-800 hover:bg-slate-50">Direktori</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-14 border-t border-slate-200 pt-6">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <p class="text-xs text-slate-500">© <span id="year"></span> SIPEMUDA LUTIM — Disparpora Kab. Luwu Timur</p>
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-slate-600">
+          <a href="index.html" class="hover:text-indigo-700">Beranda</a>
+          <a href="organisasi.html" class="hover:text-indigo-700">Data Terverifikasi</a>
+          <a href="daftar.html" class="hover:text-indigo-700">Pendaftaran</a>
+          <a href="#kontak" class="hover:text-indigo-700">Kontak</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lb-hidden fixed inset-0 z-[60]">
+    <div id="lbBackdrop" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
+
+    <div class="relative mx-auto flex h-full max-w-5xl items-center px-4">
+      <div class="w-full">
+        <div class="flex items-center justify-between gap-3 pb-3">
+          <div>
+            <p id="lbTitle" class="text-sm font-extrabold text-white">Preview</p>
+            <p class="text-xs text-white/70">Tekan ESC atau klik luar gambar untuk menutup</p>
+          </div>
+          <button id="lbClose" class="rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-white hover:bg-white/15">
+            Tutup ✕
+          </button>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+          <img id="lbImg" src="" alt="Preview" class="max-h-[75vh] w-full object-contain p-4" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu
+    const btn = document.getElementById("menuBtn");
+    const menu = document.getElementById("mobileMenu");
+    btn?.addEventListener("click", () => menu.classList.toggle("hidden"));
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Lightbox
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbClose = document.getElementById("lbClose");
+    const lbBackdrop = document.getElementById("lbBackdrop");
+
+    function openLightbox(src, title) {
+      lbImg.src = src;
+      lbTitle.textContent = title || "Preview";
+      lb.classList.remove("lb-hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lb.classList.add("lb-hidden");
+      lbImg.src = "";
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-lb-src]").forEach(el => {
+      el.addEventListener("click", () => {
+        const src = el.getAttribute("data-lb-src");
+        const title = el.getAttribute("data-lb-title");
+        if (src) openLightbox(src, title);
+      });
+    });
+
+    lbClose?.addEventListener("click", closeLightbox);
+    lbBackdrop?.addEventListener("click", closeLightbox);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !lb.classList.contains("lb-hidden")) closeLightbox();
+    });
+
+    // Parallax (simple + smooth)
+    const pbg = document.getElementById("parallaxBg");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function onScrollParallax() {
+      if (!pbg || reduceMotion) return;
+      const rect = pbg.parentElement.getBoundingClientRect();
+      const viewportH = window.innerHeight || document.documentElement.clientHeight;
+
+      // Only if section is around viewport
+      if (rect.bottom < -200 || rect.top > viewportH + 200) return;
+
+      // map scroll to translate
+      const progress = (viewportH - rect.top) / (viewportH + rect.height);
+      const y = (progress - 0.5) * 40; // +/- 20px
+      pbg.style.transform = `translate3d(0, ${y}px, 0)`;
+    }
+
+    window.addEventListener("scroll", onScrollParallax, { passive: true });
+    window.addEventListener("resize", onScrollParallax);
+    onScrollParallax();
+  </script>
+
+</body>
+</html>

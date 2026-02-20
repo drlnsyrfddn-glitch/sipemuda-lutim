@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | SIPEMUDA LUTIM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+<header class="bg-white border-b">
+  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <img src="assets/logo.png" class="h-10" alt="Logo Kabupaten Luwu Timur" />
+      <div>
+        <h1 class="font-extrabold">SIPEMUDA LUTIM</h1>
+        <p class="text-xs text-slate-500">Login Admin / Operator</p>
+      </div>
+    </div>
+
+    <a href="index.html" class="text-sm font-semibold text-indigo-700 hover:underline">
+      ← Beranda
+    </a>
+  </div>
+</header>
+
+<main class="py-14">
+  <div class="max-w-md mx-auto px-6">
+    <div class="bg-white border rounded-3xl shadow-sm p-8">
+      <h2 class="text-xl font-extrabold text-slate-900">Masuk</h2>
+      <p class="mt-2 text-sm text-slate-600">
+        Gunakan akun yang terdaftar pada sistem (Admin atau Operator).
+      </p>
+
+      <form id="loginForm" class="mt-8 space-y-4">
+        <div>
+          <label class="text-sm font-semibold">Username</label>
+          <input name="username" autocomplete="username" required
+                 class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+                 placeholder="contoh: admin / operator1" />
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold">Password</label>
+          <input name="password" type="password" autocomplete="current-password" required
+                 class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+                 placeholder="••••••••" />
+        </div>
+
+        <button type="submit"
+                class="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white hover:bg-indigo-700">
+          Login
+        </button>
+
+        <div id="loginMsg"
+             class="hidden rounded-2xl border px-4 py-3 text-sm font-semibold"></div>
+      </form>
+
+      <p class="mt-6 text-xs text-slate-500">
+        Jika lupa akun, hubungi admin sistem.
+      </p>
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran | SIPEMUDA LUTIM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+<header class="bg-white border-b">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <img src="assets/logo.png" class="h-10" alt="Logo Luwu Timur" />
+      <div>
+        <h1 class="font-extrabold">SIPEMUDA LUTIM</h1>
+        <p class="text-xs text-slate-500">Pendaftaran Organisasi Kepemudaan</p>
+      </div>
+    </div>
+    <a href="index.html" class="text-sm font-semibold text-indigo-700 hover:underline">← Beranda</a>
+  </div>
+</header>
+
+<main class="py-10">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="mb-6 rounded-3xl border bg-white p-6 shadow-sm">
+      <h2 class="text-xl font-extrabold text-slate-900">Form Pendaftaran</h2>
+      <p class="mt-1 text-sm text-slate-600">
+        Isi data secara benar. Setelah submit, status akan <b>PENDING</b> sampai diverifikasi operator.
+      </p>
+    </div>
+
+    <form id="registerForm" class="space-y-6">
+
+      <!-- Data Organisasi -->
+      <section class="rounded-3xl border bg-white p-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900">Data Organisasi</h3>
+
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+          <div>
+            <label class="text-sm font-semibold">Nama Organisasi</label>
+            <input name="namaOrganisasi" required
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+              placeholder="Contoh: Karang Taruna ..." />
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold">Jenis Organisasi</label>
+            <select name="jenis" required
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500">
+              <option value="">Pilih...</option>
+              <option value="Karang Taruna">Karang Taruna</option>
+              <option value="Organisasi Kepemudaan">Organisasi Kepemudaan</option>
+              <option value="Komunitas">Komunitas</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold">No. SK / Akta</label>
+            <input name="noSK" required
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+              placeholder="Contoh: 140/KT-.../2024" />
+            <p class="mt-1 text-xs text-slate-500">Nomor legalitas organisasi (SK/Akta/Surat Keterangan).</p>
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold">Tahun Berdiri</label>
+            <input name="tahunBerdiri" required inputmode="numeric"
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+              placeholder="Contoh: 2021" />
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold">Kecamatan</label>
+            <select name="kecamatan" required
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500">
+              <option value="">Pilih Kecamatan...</option>
+              <option value="Angkona">Angkona</option>
+              <option value="Burau">Burau</option>
+              <option value="Kalaena">Kalaena</option>
+              <option value="Malili">Malili</option>
+              <option value="Mangkutana">Mangkutana</option>
+              <option value="Nuha">Nuha</option>
+              <option value="Tomoni">Tomoni</option>
+              <option value="Tomoni Timur">Tomoni Timur</option>
+              <option value="Towuti">Towuti</option>
+              <option value="Wotu">Wotu</option>
+              <option value="Wasuponda">Wasuponda</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold">Desa/Kelurahan</label>
+            <input name="desa" required
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+              placeholder="Nama desa/kelurahan" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="text-sm font-semibold">Alamat Sekretariat</label>
+            <input name="alamat" required
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+              placeholder="Alamat lengkap sekretariat" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Kepengurusan -->
+      <section class="rounded-3xl border bg-white p-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900">Data Kepengurusan</h3>
+
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+          <div>
+            <label class="text-sm font-semibold">Nama Ketua</label>
+            <input name="ketua" required
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+              placeholder="Nama ketua" />
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold">WhatsApp</label>
+            <input name="whatsapp" required inputmode="numeric"
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+              placeholder="Contoh: 08xxxx / 62xxxx" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="text-sm font-semibold">Email (opsional)</label>
+            <input name="email" type="email"
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+              placeholder="contoh@email.com" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Keanggotaan -->
+      <section class="rounded-3xl border bg-white p-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900">Data Keanggotaan</h3>
+
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+          <div>
+            <label class="text-sm font-semibold">Jumlah Anggota Laki-laki</label>
+            <input name="jumlahLakiLaki" required inputmode="numeric"
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+              placeholder="Contoh: 25" />
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold">Jumlah Anggota Perempuan</label>
+            <input name="jumlahPerempuan" required inputmode="numeric"
+              class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+              placeholder="Contoh: 30" />
+          </div>
+
+          <p class="md:col-span-2 text-xs text-slate-500">
+            Total anggota akan dihitung dari L + P (oleh sistem).
+          </p>
+        </div>
+      </section>
+
+      <!-- Program Kerja -->
+      <section class="rounded-3xl border bg-white p-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900">Program Kerja</h3>
+
+        <div class="mt-5">
+          <label class="text-sm font-semibold">Ringkasan Program Kerja</label>
+          <textarea name="programKerja" required rows="5"
+            class="mt-2 w-full rounded-xl border px-4 py-3 focus:ring-2 focus:ring-indigo-500"
+            placeholder="Tuliskan ringkas (1–3 paragraf). Contoh: pembinaan kepemudaan, pelatihan, olahraga, sosial, dll."></textarea>
+          <p class="mt-1 text-xs text-slate-500">
+            Cukup ringkas. Detail lengkap tetap ada di dokumen jika diperlukan.
+          </p>
+        </div>
+      </section>
+
+      <!-- Dokumen -->
+      <section class="rounded-3xl border bg-white p-6 shadow-sm">
+        <h3 class="text-sm font-extrabold text-slate-900">Upload Dokumen (PDF)</h3>
+
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+          <div>
+            <label class="text-sm font-semibold">Dokumen SK / Legalitas (PDF)</label>
+            <input id="dokumen" name="dokumen" type="file" accept="application/pdf" required
+              class="mt-2 block w-full text-sm file:mr-4 file:rounded-xl file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-indigo-700" />
+            <p class="mt-1 text-xs text-slate-500">Maksimal 2MB. Format PDF saja.</p>
+          </div>
+
+          <div class="rounded-2xl border bg-slate-50 p-4 text-sm text-slate-700">
+            <p class="font-semibold">Ketentuan singkat:</p>
+            <ul class="mt-2 list-disc pl-5 text-slate-600 space-y-1">
+              <li>Isi data sesuai dokumen resmi.</li>
+              <li>Dokumen harus jelas (tidak blur).</li>
+              <li>Data akan diverifikasi operator.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div id="loading" class="hidden text-sm font-semibold text-slate-600">
+            Mengirim data... mohon tunggu.
+          </div>
+
+          <button type="submit"
+            class="w-full sm:w-auto rounded-2xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700">
+            Kirim Pendaftaran
+          </button>
+        </div>
+      </section>
+    </form>
+
+  </div>
+</main>
+
+<!-- Toast / Modal Success -->
+<div id="toastWrap" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+
+  <div class="relative mx-auto flex min-h-full max-w-xl items-center justify-center p-4">
+    <div class="w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b bg-slate-50 px-6 py-5">
+        <div>
+          <p id="toastBadge" class="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">
+            BERHASIL
+          </p>
+          <h3 id="toastTitle" class="mt-2 text-lg font-extrabold text-slate-900">
+            Pendaftaran berhasil
+          </h3>
+          <p id="toastDesc" class="mt-1 text-sm text-slate-600">
+            Status: PENDING. Data akan diverifikasi operator.
+          </p>
+        </div>
+
+        <button id="toastClose"
+          class="rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+          Tutup
+        </button>
+      </div>
+
+      <div class="px-6 py-6 space-y-4">
+        <div class="rounded-2xl border bg-white p-4">
+          <p class="text-xs font-semibold text-slate-500">Dokumen</p>
+          <p id="toastLink" class="mt-1 text-sm font-semibold text-slate-900 break-all">-</p>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a id="toastOpen" href="#" target="_blank"
+              class="rounded-xl border bg-white px-4 py-2 text-xs font-semibold hover:bg-slate-50">
+              Buka Dokumen
+            </a>
+            <button id="toastCopy"
+              class="rounded-xl border bg-white px-4 py-2 text-xs font-semibold hover:bg-slate-50">
+              Salin Link
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border bg-slate-50 p-4 text-sm text-slate-700">
+          <p class="font-semibold">Langkah berikutnya:</p>
+          <ul class="mt-2 list-disc pl-5 space-y-1 text-slate-600">
+            <li>Operator akan memeriksa data & dokumen.</li>
+            <li>Jika valid, status berubah menjadi <b>VERIFIED</b>.</li>
+            <li>Daftar organisasi terverifikasi akan tampil di halaman publik.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/register.js"></script>
+</body>
+</html>
